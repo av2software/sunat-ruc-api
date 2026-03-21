@@ -169,6 +169,10 @@ def map_data(raw_data):
     ruc_raw = find_key(raw_data, "Numero de RUC", "RUC")
     ruc, company_name = split_ruc_name(ruc_raw)
 
+    commercial_name = find_key(raw_data, "Nombre Comercial")
+    if commercial_name and "Afecto al Nuevo RUS:" in commercial_name:
+        commercial_name = commercial_name.split("Afecto al Nuevo RUS:")[0].strip()
+
     # Estado puede incluir fecha_baja: "BAJA DE OFICIO Fecha de Baja: 30/09/2025"
     status_raw = find_key(raw_data, "Estado del Contribuyente")
     expiry_date = None
@@ -191,7 +195,7 @@ def map_data(raw_data):
     return {
         "ruc":                          ruc,
         "razon_social":                 company_name,
-        "nombre_comercial":             find_key(raw_data, "Nombre Comercial"),
+        "nombre_comercial":             commercial_name,
         "tipo_contribuyente":           find_key(raw_data, "Tipo Contribuyente"),
         "estado":                       status_raw,
         "condicion":                    condition_raw,
